@@ -1,18 +1,15 @@
 
-// INHERITANCE: Car is-a Vehicle
 public class Car extends Vehicle {
     private int doors;
 
-    // COMPOSITION: Car owns Engine (final & created inside Car's constructor)
     private final Engine engine;
 
-    // AGGREGATION: Car has-a Driver (created externally, survives independently)
     private Driver driver;
 
     public Car(String brand, int year, int doors, String engineType, int horsepower) {
-        super(brand, year); // Explicit call to superclass constructor
+        super(brand, year); 
         this.doors = doors;
-        this.engine = new Engine(engineType, horsepower); // Lifecycle bound to Car
+        this.engine = new Engine(engineType, horsepower); 
     }
 
     public int getDoors() {
@@ -33,8 +30,8 @@ public class Car extends Vehicle {
 
     @Override
     public void start() {
-        super.start(); // Reuse superclass behavior
-        engine.ignite(); // Delegate to owned Engine (Composition)
+        super.start(); 
+        engine.ignite(); 
         if (driver != null) {
             System.out.println("Driven by: " + driver.getName());
         } else {
